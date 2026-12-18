@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Couples Savings Challenge — save money together, one square at a time, all the way to your goal.">
+<link rel="icon" href="data:,">
+<title>Couples Savings Challenge — Save $10,000 Together</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#180a1e; --bg2:#24102e; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.13); --text:#fff7f2; --muted:#d8c3d4; --faint:#a98ba6;
+    --rose:#ff4d7e; --coral:#ff7a59; --amber:#ffb340; --violet:#9b5cff; --teal:#2dd4bf;
+    --grad:linear-gradient(120deg,#ff4d7e,#ff7a59 45%,#ffb340);
+    --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text); font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 520px at 85% -10%, rgba(255,77,126,.34), transparent 60%),
+      radial-gradient(800px 520px at -10% 18%, rgba(155,92,255,.30), transparent 60%),
+      radial-gradient(700px 500px at 50% 115%, rgba(255,179,64,.16), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg));
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer;min-height:44px}
+  a{color:var(--amber)}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 64px}
+  h1,h2,h3{font-family:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;line-height:1.05;margin:0}
+  .hidden{display:none!important}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:30px;
+    padding:34px 24px 28px;box-shadow:var(--shadow);
+    background:linear-gradient(135deg,rgba(255,77,126,.22),rgba(155,92,255,.18) 55%,rgba(255,179,64,.14)),rgba(255,255,255,.04)}
+  .hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,179,64,.5),transparent 65%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+    background:rgba(0,0,0,.28);border:1px solid var(--line);font-size:.82rem;font-weight:700;letter-spacing:.02em}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(45,212,191,.18)}
+  .hero h1{font-size:clamp(2.3rem,7vw,4.2rem);font-weight:800;margin:18px 0 10px;max-width:14ch}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--muted);font-size:clamp(1rem,2.6vw,1.18rem);line-height:1.55;max-width:56ch;margin:0}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+  .hero-points span{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.26);
+    border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:.9rem;font-weight:600}
+  .hero-points svg{width:17px;height:17px;flex:none}
+  .mini-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:5px;margin-top:26px;max-width:560px;position:relative;z-index:1}
+  .mini-grid i{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.13)}
+  .mini-grid i.a{background:var(--rose)} .mini-grid i.b{background:var(--violet)} .mini-grid i.c{background:var(--amber)}
+
+  /* ---------- Cards & forms ---------- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:0 14px 40px rgba(0,0,0,.30);backdrop-filter:blur(8px)}
+  .card h2{font-size:1.55rem;font-weight:800}
+  .card .sub{color:var(--muted);line-height:1.55;margin:8px 0 0}
+  .section{margin-top:22px}
+  label.f{display:block;font-size:.88rem;font-weight:700;margin:0 0 7px;color:var(--text)}
+  label.f small{color:var(--faint);font-weight:600}
+  input[type=text],input[type=number],input[type=date],input[type=url],textarea{
+    width:100%;background:rgba(0,0,0,.30);border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;min-height:50px;outline:none;transition:border-color .15s, box-shadow .15s}
+  input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,77,126,.25)}
+  input::placeholder,textarea::placeholder{color:var(--faint)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr}}
+  .partner-box{border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(0,0,0,.18)}
+  .partner-box h3{font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .partner-box h3 .swatch-dot{width:16px;height:16px;border-radius:6px;flex:none;border:2px solid rgba(255,255,255,.35)}
+  .swatches{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  .swatch{width:40px;height:40px;min-height:40px;border-radius:12px;border:2px solid transparent;padding:0;transition:transform .12s}
+  .swatch:hover{transform:scale(1.1)}
+  .swatch.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+  .goal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:640px){.goal-row{grid-template-columns:1fr 1fr 1fr;gap:8px}}
+  .goal-opt{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:16px;padding:16px 10px;
+    text-align:center;font-weight:800;font-size:1.05rem;transition:all .15s}
+  .goal-opt small{display:block;color:var(--muted);font-weight:600;font-size:.76rem;margin-top:4px;line-height:1.35}
+  .goal-opt.sel{border-color:transparent;background:var(--grad);color:#2b0a18;box-shadow:0 12px 28px rgba(255,110,90,.35)}
+  .goal-opt.sel small{color:rgba(43,10,24,.75)}
+  .goal-preview{margin-top:14px;background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.35);
+    border-radius:14px;padding:13px 16px;font-size:.94rem;line-height:1.5}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:16px;
+    padding:14px 22px;font-weight:800;font-size:1rem;text-decoration:none;transition:transform .12s,filter .12s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--grad);color:#2b0a18;box-shadow:0 14px 32px rgba(255,110,90,.38)}
+  .btn-primary:hover{filter:brightness(1.06)}
+  .btn-ghost{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+  .btn-teal{background:linear-gradient(120deg,#14b8a6,#2dd4bf);color:#04241f;box-shadow:0 12px 28px rgba(45,212,191,.30)}
+  .btn-danger{background:rgba(255,77,126,.14);border:1px solid rgba(255,77,126,.45);color:#ffb3c8}
+  .btn-block{width:100%}
+  .btn-sm{padding:10px 16px;font-size:.9rem;border-radius:12px;min-height:42px}
+  .note{font-size:.86rem;color:var(--muted);line-height:1.55}
+  .pay-note{display:flex;gap:11px;background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.32);
+    border-radius:14px;padding:14px 16px;font-size:.9rem;line-height:1.55;color:#c9f5ee}
+  .pay-note svg{width:20px;height:20px;flex:none;margin-top:1px}
+
+  /* ---------- Dashboard ---------- */
+  .dash-top{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+  @media(max-width:640px){.dash-top{grid-template-columns:1fr;justify-items:center;text-align:center}}
+  .ring-wrap{position:relative;width:168px;height:168px;flex:none}
+  .ring-wrap svg{transform:rotate(-90deg)}
+  .ring-bg{stroke:rgba(255,255,255,.12)} .ring-fg{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .ring-center b{font-family:"Bricolage Grotesque",sans-serif;font-size:2.1rem;line-height:1}
+  .ring-center span{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .dash-names{font-size:clamp(1.5rem,4.5vw,2.1rem);font-weight:800}
+  .dash-names .heart{color:var(--rose)}
+  .dash-total{font-size:clamp(1.9rem,6vw,2.9rem);font-weight:800;font-family:"Bricolage Grotesque",sans-serif;margin:6px 0 2px}
+  .dash-total small{font-size:1rem;color:var(--muted);font-weight:600;font-family:"Plus Jakarta Sans",sans-serif}
+  .bar{height:16px;border-radius:999px;background:rgba(255,255,255,.10);overflow:hidden;display:flex;margin-top:16px;width:100%}
+  .bar i{display:block;height:100%;transition:width .8s cubic-bezier(.22,1,.36,1)}
+  .bar-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:.88rem;color:var(--muted);font-weight:600}
+  .bar-legend i{width:11px;height:11px;border-radius:4px;display:inline-block;margin-right:7px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+  @media(max-width:860px){.stat-grid{grid-template-columns:1fr 1fr}}
+  .stat{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:18px;padding:17px}
+  .stat .k{font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .stat .v{font-family:"Bricolage Grotesque",sans-serif;font-size:1.55rem;font-weight:800;margin-top:6px;line-height:1.1}
+  .stat .d{font-size:.85rem;color:var(--muted);margin-top:5px;line-height:1.45}
+  .stat .who{display:flex;align-items:center;gap:8px}
+  .stat .who i{width:14px;height:14px;border-radius:5px;flex:none}
+  .leader{margin-top:18px;border-radius:18px;padding:17px 20px;font-size:1.02rem;line-height:1.5;
+    background:linear-gradient(120deg,rgba(255,179,64,.20),rgba(255,77,126,.16));border:1px solid rgba(255,179,64,.4)}
+  .leader b{font-family:"Bricolage Grotesque",sans-serif}
+  .next-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+  @media(max-width:640px){.next-row{grid-template-columns:1fr}}
+  .next-card{border:1px solid var(--line);border-radius:18px;padding:18px;background:rgba(0,0,0,.20);
+    display:flex;align-items:center;gap:16px;text-align:left;width:100%}
+  .next-card:hover{background:rgba(255,255,255,.07)}
+  .next-num{width:62px;height:62px;flex:none;border-radius:17px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;color:#fff;font-family:"Bricolage Grotesque",sans-serif}
+  .next-num b{font-size:1.35rem;line-height:1}.next-num span{font-size:.62rem;font-weight:800;letter-spacing:.05em}
+  .next-card .t{font-weight:800;font-size:1rem;line-height:1.35}
+  .next-card .s{color:var(--muted);font-size:.88rem;line-height:1.45;margin-top:3px}
+
+  /* ---------- Board ---------- */
+  .board-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{border:1px solid var(--line);background:rgba(0,0,0,.22);border-radius:999px;padding:9px 17px;
+    font-weight:700;font-size:.88rem;min-height:40px}
+  .chip.sel{background:#fff;color:#2b0a18;border-color:#fff}
+  .board{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin-top:20px}
+  @media(max-width:760px){.board{grid-template-columns:repeat(7,1fr);gap:6px}}
+  @media(max-width:420px){.board{grid-template-columns:repeat(6,1fr)}}
+  .cell{position:relative;aspect-ratio:1;min-height:44px;border-radius:13px;border:1.5px solid var(--line);
+    background:rgba(255,255,255,.05);font-weight:800;font-size:.92rem;padding:0;
+    display:flex;align-items:center;justify-content:center;transition:transform .12s,background .2s,border-color .2s}
+  .cell:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
+  .cell .owner{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%}
+  .cell.marked{color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+  .cell.marked .owner{display:none}
+  .cell .check{position:absolute;top:3px;right:6px;font-size:.68rem;opacity:.95}
+  .cell.pop{animation:pop .45s cubic-bezier(.22,1.6,.36,1)}
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+  .board-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:34px 10px;line-height:1.6}
+
+  /* ---------- History / lists ---------- */
+  .hist{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .hist li{display:flex;align-items:center;gap:13px;background:rgba(0,0,0,.20);border:1px solid var(--line);
+    border-radius:15px;padding:12px 16px}
+  .hist .amt{width:52px;height:52px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:#fff}
+  .hist .amt.out{background:rgba(255,255,255,.14);color:var(--muted)}
+  .hist .main{flex:1;min-width:0}
+  .hist .main b{display:block;font-size:.96rem}
+  .hist .main span{color:var(--muted);font-size:.83rem}
+  .hist .val{font-weight:800;white-space:nowrap}
+  .empty{text-align:center;color:var(--muted);padding:26px 12px;line-height:1.6}
+
+  /* ---------- How it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:480px){.steps{grid-template-columns:1fr}}
+  .step{background:rgba(0,0,0,.20);border:1px solid var(--line);border-radius:18px;padding:20px}
+  .step .n{width:38px;height:38px;border-radius:12px;background:var(--grad);color:#2b0a18;
+    display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1rem}
+  .step h3{font-size:1.05rem;margin:14px 0 7px}
+  .step p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0}
+
+  .actions-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:18px}
+  .actions-row .btn{flex:1 1 200px}
+  details.card{padding:0;overflow:hidden}
+  details.card summary{cursor:pointer;list-style:none;padding:22px 24px;font-family:"Bricolage Grotesque",sans-serif;
+    font-size:1.3rem;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+  details.card summary::-webkit-details-marker{display:none}
+  details.card summary .chev{transition:transform .2s;color:var(--muted);font-size:1.1rem}
+  details.card[open] summary .chev{transform:rotate(180deg)}
+  .details-body{padding:0 24px 24px}
+  footer{margin-top:36px;text-align:center;color:var(--faint);font-size:.87rem;line-height:1.7;padding:0 10px}
+  footer a{font-weight:700}
+
+  /* ---------- Backup / security ---------- */
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .backup-banner{margin-top:22px;border:1px solid rgba(255,179,64,.5);border-radius:var(--radius);
+    padding:20px 22px;box-shadow:0 14px 40px rgba(0,0,0,.30);
+    background:linear-gradient(120deg,rgba(255,179,64,.18),rgba(255,77,126,.14)),rgba(255,255,255,.04)}
+  .backup-banner h2{font-size:1.3rem;font-weight:800;display:flex;align-items:center;gap:11px}
+  .backup-banner h2 svg{width:24px;height:24px;flex:none}
+  .backup-banner p{color:var(--muted);line-height:1.55;margin:9px 0 0}
+  .backup-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .backup-actions .btn{flex:1 1 190px}
+  .backup-actions .btn-dismiss{flex:0 1 auto}
+  .steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+  @media(max-width:860px){.steps3{grid-template-columns:1fr}}
+  .sec-dot{width:14px;height:14px;border-radius:5px;display:inline-block;margin-right:9px;vertical-align:-1px}
+  .step ul{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0;padding-left:19px}
+  .step ul li{margin:5px 0}
+  .backup-status{margin-top:20px;background:rgba(45,212,191,.09);border:1px solid rgba(45,212,191,.32);
+    border-radius:14px;padding:14px 16px;font-size:.92rem;line-height:1.55;color:#c9f5ee}
+  .restore-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;
+    line-height:1.5;word-break:break-all;resize:vertical}
+
+  /* ---------- Modal / toast / confetti ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(10,3,14,.72);backdrop-filter:blur(5px);z-index:60;
+    display:flex;align-items:flex-end;justify-content:center;padding:14px;
+    padding-bottom:max(14px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  @media(min-width:640px){.overlay{align-items:center}}
+  .modal{background:linear-gradient(180deg,#2c1238,#1e0b28);border:1px solid var(--line);border-radius:26px;
+    width:100%;max-width:460px;max-height:94vh;overflow:auto;padding:22px;box-shadow:var(--shadow);
+    animation:rise .3s cubic-bezier(.22,1,.36,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .modal h2{font-size:1.5rem;font-weight:800}
+  .modal .amount{font-family:"Bricolage Grotesque",sans-serif;font-size:2.2rem;font-weight:800;text-align:center;margin:8px 0 2px}
+  .modal .amount-sub{text-align:center;color:var(--muted);font-size:.92rem}
+  .key-row{display:flex;gap:9px;margin-top:16px}
+  .key-row input{flex:1;min-width:0;font-size:.92rem}
+  .modal .stack{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:#fff;color:#2b0a18;font-weight:800;border-radius:20px;
+    padding:14px 24px;z-index:80;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.22,1,.36,1);
+    max-width:92vw;text-align:center;font-size:.95rem;opacity:0;visibility:hidden;pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <span class="badge"><span class="dot"></span> Saving together, no spreadsheet</span>
+    <h1>Couples Savings Challenge<br><span class="grad">save $10,000 together</span></h1>
+    <p class="lead">One square at a time: you set aside small amounts, watch the scoreboard
+      climb in real time, and turn your savings goal into a game — with every deposit going
+      straight into your own joint account.</p>
+    <div class="hero-points">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#ffb340" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7.5-4.6-9.7-9C.7 8.6 2.6 5 6.1 5c2 0 3.4 1.1 4.2 2.4h3.4C14.5 6.1 15.9 5 17.9 5c3.5 0 5.4 3.6 3.8 7-2.2 4.4-9.7 9-9.7 9Z" transform="scale(.92) translate(1,0)"/></svg> Odd numbers for one, even for the other</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 9.5h-6.5L13 2Z"/></svg> Straight into your joint account</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#ff7a9e" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> Scoreboard &amp; weekly pace</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="#ffb340" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg> Restorable backup on any device</span>
+    </div>
+    <div class="mini-grid" id="miniGrid" aria-hidden="true"></div>
+  </header>
+
+  <!-- ================= ONBOARDING ================= -->
+  <section class="card section" id="setupCard">
+    <h2>Set up your challenge</h2>
+    <p class="sub">It takes less than a minute. Every couple has their own independent setup, saved
+      automatically on this device — no login and no subscription inside the app.</p>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="partner-box">
+        <h3><span class="swatch-dot" id="dotA"></span> Partner 1 · odd numbers</h3>
+        <label class="f" for="nameA">Name</label>
+        <input type="text" id="nameA" placeholder="E.g.: Emma" maxlength="24" autocomplete="off">
+        <label class="f" style="margin-top:16px">Square color</label>
+        <div class="swatches" id="swatchesA" role="radiogroup" aria-label="Partner 1 color"></div>
+      </div>
+      <div class="partner-box">
+        <h3><span class="swatch-dot" id="dotB"></span> Partner 2 · even numbers</h3>
+        <label class="f" for="nameB">Name</label>
+        <input type="text" id="nameB" placeholder="E.g.: Liam" maxlength="24" autocomplete="off">
+        <label class="f" style="margin-top:16px">Square color</label>
+        <div class="swatches" id="swatchesB" role="radiogroup" aria-label="Partner 2 color"></div>
+      </div>
+    </div>
+
+    <label class="f" style="margin-top:24px">What's your savings goal?</label>
+    <div class="goal-row" id="goalRow">
+      <button type="button" class="goal-opt" data-goal="5000">$5,000<small>first milestone</small></button>
+      <button type="button" class="goal-opt sel" data-goal="10000">$10,000<small>the couples classic</small></button>
+      <button type="button" class="goal-opt" data-goal="20000">$20,000<small>the big dream</small></button>
+    </div>
+    <div style="margin-top:14px">
+      <label class="f" for="goalCustom">Or a custom amount <small>($100 to $200,000)</small></label>
+      <input type="number" id="goalCustom" inputmode="numeric" min="100" max="200000" step="50" placeholder="E.g.: 7500">
+    </div>
+    <div class="goal-preview" id="goalPreview" aria-live="polite"></div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div>
+        <label class="f" for="deadline">Deadline to reach the goal <small>(optional)</small></label>
+        <input type="date" id="deadline">
+        <p class="note" style="margin:8px 2px 0">With a deadline, the app works out your weekly pace.</p>
+      </div>
+      <div>
+        <label class="f" for="payLabel">Account nickname <small>(optional)</small></label>
+        <input type="text" id="payLabel" placeholder="E.g.: Joint savings account" maxlength="48" autocomplete="off">
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <label class="f" for="payLink">Joint account / payment link <small>(optional, but recommended)</small></label>
+      <input type="text" id="payLink" placeholder="Venmo, Cash App, Zelle or PayPal link / username" maxlength="300" autocomplete="off">
+    </div>
+    <div class="pay-note" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg>
+      <span>The money goes <b>straight into your own account</b>. This app never receives, holds, or
+        moves any money — it just shows your payment link with each square's amount so depositing
+        takes seconds.</span>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="startBtn" style="margin-top:24px;font-size:1.08rem;padding:17px">
+      Start the challenge
+    </button>
+    <p class="note" style="text-align:center;margin:12px 0 0">Already have a backup from another device?
+      <button type="button" id="importLink" style="background:none;border:none;color:var(--amber);font-weight:800;padding:6px 2px;min-height:36px;text-decoration:underline">Import the file</button>
+      or <a href="#security" class="restore-jump" style="font-weight:800">restore with your code</a> — no need to start from scratch.</p>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <main id="app" class="hidden">
+    <section class="backup-banner hidden" id="backupBanner" aria-label="Backup reminder">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#ffb340" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg>
+        Back up your progress</h2>
+      <p id="backupBannerText"></p>
+      <div class="backup-actions">
+        <button class="btn btn-primary btn-sm" data-backup-action="download">Download backup file</button>
+        <button class="btn btn-teal btn-sm" data-backup-action="whatsapp">Send to my WhatsApp</button>
+        <button class="btn btn-ghost btn-sm" data-backup-action="copy-code">Copy restore code</button>
+        <button class="btn btn-ghost btn-sm btn-dismiss" id="backupDismiss">Not now</button>
+      </div>
+    </section>
+
+    <section class="card section" aria-label="Couples dashboard">
+      <div class="dash-top">
+        <div class="ring-wrap" aria-hidden="true">
+          <svg width="168" height="168" viewBox="0 0 168 168">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff4d7e"/><stop offset="55%" stop-color="#ff7a59"/><stop offset="100%" stop-color="#ffb340"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="84" cy="84" r="72" fill="none" stroke-width="15"/>
+            <circle class="ring-fg" id="ringFg" cx="84" cy="84" r="72" fill="none" stroke-width="15"
+              stroke-dasharray="452.4" stroke-dashoffset="452.4"/>
+          </svg>
+          <div class="ring-center"><b id="ringPct">0%</b><span>of goal</span></div>
+        </div>
+        <div style="min-width:0;width:100%">
+          <h2 class="dash-names" id="dashNames"></h2>
+          <div class="dash-total"><span id="dashTotal">R$ 0</span> <small id="dashGoal"></small></div>
+          <p class="sub" id="dashMissing" style="margin:0"></p>
+          <div class="bar" role="progressbar" aria-label="Goal progress" id="progressBar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <i id="barA"></i><i id="barB"></i>
+          </div>
+          <div class="bar-legend" id="barLegend"></div>
+        </div>
+      </div>
+
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="leader" id="leaderBox" aria-live="polite"></div>
+      <div class="next-row" id="nextRow"></div>
+    </section>
+
+    <!-- Board -->
+    <section class="card section" aria-label="Squares board">
+      <div class="board-head">
+        <div>
+          <h2>The challenge board</h2>
+          <p class="sub" id="boardSub"></p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="undoBtn">Undo last mark</button>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter squares"></div>
+      <div class="board" id="board"></div>
+      <p class="note" style="margin-top:18px">Tap a square to mark that amount as deposited.
+        Tapped by mistake? Tap it again to unmark — or use “Undo last mark”.</p>
+    </section>
+
+    <!-- History -->
+    <section class="card section" aria-label="Deposit history">
+      <h2>Deposit history</h2>
+      <p class="sub" id="histSub"></p>
+      <ul class="hist" id="histList"></ul>
+    </section>
+
+    <!-- Share -->
+    <section class="card section" aria-label="Share your progress">
+      <h2>Show the world</h2>
+      <p class="sub">A ready-made text with your scoreboard to paste into WhatsApp or Instagram.
+        Inspiring another couple is part of the game too.</p>
+      <textarea id="shareText" rows="7" readonly style="margin-top:18px;line-height:1.6"></textarea>
+      <div class="actions-row">
+        <button class="btn btn-primary" id="copyShareBtn">Copy text</button>
+        <a class="btn btn-teal" id="whatsBtn" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="card section" aria-label="How it works">
+    <h2>How it works</h2>
+    <p class="sub">Simple on purpose: the hard part isn’t understanding it, it’s keeping the pace — and that’s where the game helps.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Pick your goal</h3>
+        <p>$5,000, $10,000, $20,000, or whatever your dream costs. The app builds a board of numbered squares that add up to your goal.</p></div>
+      <div class="step"><div class="n">2</div><h3>Each of you gets your numbers</h3>
+        <p>One partner takes the odd numbers, the other takes the even ones — each with your own color. Nobody falls behind unnoticed.</p></div>
+      <div class="step"><div class="n">3</div><h3>Save it, mark it</h3>
+        <p>Got some money to spare? Tap its square, send it to your joint account through your payment link, and confirm. Confetti included.</p></div>
+      <div class="step"><div class="n">4</div><h3>Follow the scoreboard</h3>
+        <p>Each partner’s total, how much is left, who’s ahead, and the weekly pace to hit your deadline. Celebrate every milestone: 25%, 50%, 75%…</p></div>
+    </div>
+    <div class="pay-note" style="margin-top:20px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4.5"/></svg>
+      <span>This is an organizer for your own savings: <b>it is not an investment and promises no
+        returns</b>. Your money stays in your account, at your bank, from start to finish.</span>
+    </div>
+  </section>
+
+  <!-- ================= PROGRESS SECURITY ================= -->
+  <section class="card section" id="security" aria-label="Progress security">
+    <h2>Progress security</h2>
+    <p class="sub">What if you switch phones, clear your browser, or lose your device?
+      With a backup saved, your progress comes back in seconds — on any device.</p>
+    <div class="steps3">
+      <div class="step">
+        <h3 style="margin-top:0"><span class="sec-dot" style="background:var(--teal)"></span>Where it’s saved</h3>
+        <p>Automatically <b>on this device</b>, in the browser you use, with every mark.
+          There’s no account and no cloud: nobody else sees your data. And your money stays
+          in your joint account, at your bank.</p>
+      </div>
+      <div class="step">
+        <h3 style="margin-top:0"><span class="sec-dot" style="background:var(--rose)"></span>When you could lose it</h3>
+        <ul>
+          <li>Clearing your browser data/cache</li>
+          <li>Switching, losing, or breaking your phone without a backup</li>
+          <li>Opening it in another browser or a private tab (it starts from zero there)</li>
+        </ul>
+      </div>
+      <div class="step">
+        <h3 style="margin-top:0"><span class="sec-dot" style="background:var(--amber)"></span>How to protect it</h3>
+        <ul>
+          <li>Back up every <b>10 marks</b> or <b>once a week</b> — the app will remind you</li>
+          <li>Send the code to your own WhatsApp or email and keep the file</li>
+          <li>To come back: paste the code under “Restore progress”, right below</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="backup-status" id="backupStatus" aria-live="polite"></div>
+    <div class="actions-row">
+      <button class="btn btn-primary" data-backup-action="download" disabled>Download backup file</button>
+      <button class="btn btn-teal" data-backup-action="whatsapp" disabled>Send backup to my WhatsApp</button>
+    </div>
+    <div class="actions-row" style="margin-top:11px">
+      <button class="btn btn-ghost" data-backup-action="copy-code" disabled>Copy restore code</button>
+      <button class="btn btn-ghost" data-backup-action="csv" disabled>Export history (CSV spreadsheet)</button>
+    </div>
+    <p class="note" style="margin-top:12px">The file and the code restore everything: names, colors, goal,
+      payment link, marked squares, and history. The CSV spreadsheet is for reviewing deposits
+      in Excel/Google Sheets — it doesn’t restore the challenge.</p>
+
+    <h3 style="margin:28px 0 6px;font-size:1.15rem">Restore progress</h3>
+    <p class="note">On another device or browser, paste your restore code below —
+      you can paste the whole message you sent to your own WhatsApp.</p>
+    <label class="f" style="margin-top:14px" for="restoreCode">Restore code</label>
+    <textarea id="restoreCode" class="restore-code" rows="4" autocomplete="off" spellcheck="false"
+      placeholder="Paste the code that starts with CSC1. here…"></textarea>
+    <div class="actions-row">
+      <button class="btn btn-primary" id="restoreBtn">Restore progress</button>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <details class="card section" id="settingsCard">
+    <summary>Settings &amp; backup <span class="chev">▾</span></summary>
+    <div class="details-body">
+      <div id="settingsLocked">
+        <p class="note">Start the challenge to unlock names, colors, goal, payment link, and backup here.</p>
+        <div class="actions-row">
+          <button class="btn btn-ghost" id="importBtn0">Import backup (JSON)</button>
+        </div>
+      </div>
+      <div id="settingsForm" class="hidden">
+        <div class="grid2">
+          <div class="partner-box">
+            <h3><span class="swatch-dot" id="dotA2"></span> Partner 1 · odd</h3>
+            <label class="f" for="nameA2">Name</label>
+            <input type="text" id="nameA2" maxlength="24" autocomplete="off">
+            <label class="f" style="margin-top:16px">Color</label>
+            <div class="swatches" id="swatchesA2" role="radiogroup" aria-label="Partner 1 color"></div>
+          </div>
+          <div class="partner-box">
+            <h3><span class="swatch-dot" id="dotB2"></span> Partner 2 · even</h3>
+            <label class="f" for="nameB2">Name</label>
+            <input type="text" id="nameB2" maxlength="24" autocomplete="off">
+            <label class="f" style="margin-top:16px">Color</label>
+            <div class="swatches" id="swatchesB2" role="radiogroup" aria-label="Partner 2 color"></div>
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:18px">
+          <div>
+            <label class="f" for="goalEdit">Goal ($) <small>changing the goal resets the board</small></label>
+            <input type="number" id="goalEdit" inputmode="numeric" min="100" max="200000" step="50">
+          </div>
+          <div>
+            <label class="f" for="deadline2">Deadline <small>(optional)</small></label>
+            <input type="date" id="deadline2">
+          </div>
+        </div>
+
+        <div class="grid2" style="margin-top:18px">
+          <div>
+            <label class="f" for="payLink2">Joint account / payment link</label>
+            <input type="text" id="payLink2" placeholder="No link: marking works directly" maxlength="300" autocomplete="off">
+          </div>
+          <div>
+            <label class="f" for="payLabel2">Account nickname <small>(optional)</small></label>
+            <input type="text" id="payLabel2" maxlength="48" autocomplete="off">
+          </div>
+        </div>
+        <div style="margin-top:16px">
+          <label class="f" for="shareLink">Share link <small>(optional — included in your share text)</small></label>
+          <input type="url" id="shareLink" placeholder="E.g.: link to the challenge page" autocomplete="off">
+        </div>
+
+        <div class="actions-row">
+          <button class="btn btn-primary" id="saveSettingsBtn">Save settings</button>
+          <button class="btn btn-ghost" id="removePayBtn">Remove payment link</button>
+        </div>
+
+        <h3 style="margin:30px 0 6px;font-size:1.15rem">Challenge backup</h3>
+        <p class="note">Your progress is saved automatically on this device. Keep a copy off it —
+          the file, or the code in your WhatsApp — so you never lose your progress.
+          Details and code restore under <a href="#security" class="restore-jump" style="font-weight:800">Progress security</a>.</p>
+        <div class="actions-row">
+          <button class="btn btn-ghost" id="exportBtn">Download backup file</button>
+          <button class="btn btn-ghost" id="importBtn">Import backup file</button>
+        </div>
+        <div class="actions-row" style="margin-top:11px">
+          <button class="btn btn-ghost" data-backup-action="whatsapp">Send backup to my WhatsApp</button>
+          <button class="btn btn-ghost" data-backup-action="copy-code">Copy restore code</button>
+          <button class="btn btn-ghost" data-backup-action="csv">Export history (CSV)</button>
+        </div>
+
+        <h3 style="margin:30px 0 6px;font-size:1.15rem">Start over</h3>
+        <p class="note">Deletes the board, history, and setup on this device. Back up first if you want to keep your story.</p>
+        <div class="actions-row">
+          <button class="btn btn-danger" id="resetBtn">Delete challenge and start over</button>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <footer>
+    <p><b style="color:var(--muted)">Couples Savings Challenge</b> — an organizer for your own savings, with no promise of returns.<br>
+    Your money goes straight into your account; this app never receives or holds any funds.</p>
+    <!-- EDIT HERE: replace href="#" with the product support link/email -->
+    <p>Need help? <a href="#" id="supportLink">Contact support</a></p>
+  </footer>
+</div>
+
+<!-- ================= DEPOSIT MODAL ================= -->
+<div class="overlay hidden" id="payOverlay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="modal">
+    <h2 id="payTitle">Make your deposit</h2>
+    <div class="amount" id="payAmount">$0</div>
+    <p class="amount-sub" id="payWho"></p>
+    <p class="note" style="text-align:center;margin-top:12px">Send this amount to your joint account
+      using your couple's payment link below, then confirm to mark the square.</p>
+    <label class="f" style="margin-top:18px" for="payLinkShow">Joint account / payment link <span id="payLabelShow" style="color:var(--faint)"></span></label>
+    <div class="key-row">
+      <input type="text" id="payLinkShow" readonly>
+      <button class="btn btn-teal btn-sm" id="copyLinkBtn" style="flex:none">Copy link</button>
+    </div>
+    <div class="stack">
+      <a class="btn btn-ghost btn-block hidden" id="openLinkBtn" href="#" target="_blank" rel="noopener">Open payment link</a>
+      <button class="btn btn-primary btn-block" id="payDoneBtn" style="font-size:1.05rem;padding:16px">I deposited — mark the square</button>
+      <button class="btn btn-ghost btn-block" id="paySkipBtn">Mark now, deposit later</button>
+      <button class="btn btn-block" id="payCancelBtn" style="background:none;color:var(--muted)">Cancel</button>
+    </div>
+    <p class="note" style="text-align:center;margin-top:14px">The money goes straight into your
+      couple's account. This app never receives or holds any money.</p>
+  </div>
+</div>
+
+<!-- ================= CONFIRM MODAL ================= -->
+<div class="overlay hidden" id="confirmOverlay" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p class="note" id="confirmText" style="font-size:.98rem;margin-top:12px"></p>
+    <div class="stack">
+      <button class="btn btn-danger btn-block" id="confirmYes">Yes, continue</button>
+      <button class="btn btn-ghost btn-block" id="confirmNo">Go back</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+
+<script>
+(function(){
+  "use strict";
+  var LS_KEY = "couples-savings-challenge-v1";
+  var PALETTE = ["#ff4d7e","#9b5cff","#ff7a59","#ffb340","#2dd4bf","#38bdf8","#a3e635","#f472b6"];
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(v){ return v.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}); };
+  var fmt2 = function(v){ return v.toLocaleString("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:2}); };
+  var esc = function(s){ return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
+
+  /* ---------------- state ---------------- */
+  var state = null;
+  function blankState(){
+    return { version:1, started:false, names:["",""], colors:[PALETTE[0],PALETTE[1]],
+      goal:10000, n:141, total:10011, deadline:"", payLink:"", payLabel:"", shareLink:"",
+      marked:{}, history:[], milestones:[], createdAt:null,
+      lastBackupAt:null, marksSinceBackup:0, backupSnoozedUntil:0, backupSnoozeMarkTarget:0 };
+  }
+  function normalizeState(s){
+    /* validate everything that comes from outside (imported file, pasted code, storage):
+       no field reaches the screen without passing through here */
+    var d = blankState(), out = blankState();
+    if(!s || typeof s!=="object") return out;
+    var num = function(x, fallback){ x=+x; return isFinite(x) ? x : fallback; };
+    var str = function(x, max){ return typeof x==="string" ? x.slice(0,max) : ""; };
+    var color = function(x, fallback){
+      return (typeof x==="string" && /^#[0-9a-fA-F]{6}$/.test(x)) ? x : fallback;
+    };
+    out.started = !!s.started;
+    out.names = [ str(s.names&&s.names[0],24)||"Partner 1", str(s.names&&s.names[1],24)||"Partner 2" ];
+    out.colors = [ color(s.colors&&s.colors[0], PALETTE[0]), color(s.colors&&s.colors[1], PALETTE[1]) ];
+    out.goal = Math.min(200000, Math.max(100, Math.round(num(s.goal, d.goal))));
+    out.n = Math.min(1000, Math.max(10, Math.round(num(s.n, d.n))));
+    out.total = out.n*(out.n+1)/2;
+    out.deadline = /^\d{4}-\d{2}-\d{2}$/.test(s.deadline||"") ? s.deadline : "";
+    out.payLink = str(s.payLink,300);
+    out.payLabel = str(s.payLabel,48);
+    out.shareLink = /^https?:\/\//.test(s.shareLink||"") ? str(s.shareLink,300) : "";
+    out.createdAt = num(s.createdAt,0)>0 ? num(s.createdAt,0) : null;
+    out.lastBackupAt = num(s.lastBackupAt,0)>0 ? num(s.lastBackupAt,0) : null;
+    out.marksSinceBackup = Math.max(0, Math.round(num(s.marksSinceBackup,0)));
+    out.backupSnoozedUntil = Math.max(0, num(s.backupSnoozedUntil,0));
+    out.backupSnoozeMarkTarget = Math.max(0, Math.round(num(s.backupSnoozeMarkTarget,0)));
+    out.marked = {};
+    if(s.marked && typeof s.marked==="object"){
+      Object.keys(s.marked).forEach(function(k){
+        var v=Math.round(num(k,0));
+        if(v>=1 && v<=out.n) out.marked[v]=num(s.marked[k],0)>0 ? num(s.marked[k],0) : (out.createdAt||Date.now());
+      });
+    }
+    out.history = [];
+    if(Array.isArray(s.history)){
+      s.history.forEach(function(h){
+        if(!h || (h.type!=="mark" && h.type!=="unmark")) return;
+        var v=Math.round(num(h.value,0));
+        if(v<1 || v>out.n) return;
+        var entry={ type:h.type, value:v, partner:(v%2===1?0:1),
+          ts:num(h.ts,0)>0 ? num(h.ts,0) : (out.createdAt||Date.now()) };
+        if(h.type==="mark") entry.viaLink=!!h.viaLink;
+        else entry.prevTs=num(h.prevTs,0)>0 ? num(h.prevTs,0) : entry.ts;
+        out.history.push(entry);
+      });
+    }
+    out.milestones = (Array.isArray(s.milestones)?s.milestones:[])
+      .filter(function(x){ return [25,50,75,100].indexOf(x)>-1; });
+    return out;
+  }
+  function load(){
+    try{
+      var raw = localStorage.getItem(LS_KEY);
+      if(raw){ var s = JSON.parse(raw); if(s && s.version===1) return normalizeState(s); }
+    }catch(e){}
+    return blankState();
+  }
+  function save(){
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){}
+  }
+  state = load();
+
+  /* board: 1..n, sum = n(n+1)/2 closest to the goal */
+  function gridFor(goal){
+    var n = Math.round((Math.sqrt(8*goal+1)-1)/2);
+    if(n < 10) n = 10;
+    return { n:n, total:n*(n+1)/2 };
+  }
+  function ownerOf(v){ return (v % 2 === 1) ? 0 : 1; } /* odd: partner 1 · even: partner 2 */
+
+  function totals(){
+    var per=[0,0], count=[0,0], sum=0, markedCount=0;
+    Object.keys(state.marked).forEach(function(k){
+      var v=+k, o=ownerOf(v);
+      per[o]+=v; count[o]++; sum+=v; markedCount++;
+    });
+    return { per:per, count:count, sum:sum, markedCount:markedCount,
+             missing: state.total-sum, missingCount: state.n-markedCount,
+             pct: state.total ? (sum/state.total*100) : 0 };
+  }
+
+  /* ---------------- toast + confetti ---------------- */
+  var toastTimer=null;
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  var canvas=$("confetti"), ctx=canvas.getContext("2d"), pieces=[], raf=null;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function confetti(amount){
+    if(reduced) return;
+    canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+    var colors=PALETTE.concat(["#ffffff"]);
+    for(var i=0;i<amount;i++){
+      pieces.push({ x:Math.random()*canvas.width, y:-20-Math.random()*canvas.height*.35,
+        w:6+Math.random()*7, h:8+Math.random()*9, vy:2.4+Math.random()*3.4,
+        vx:-1.6+Math.random()*3.2, rot:Math.random()*Math.PI, vr:-.12+Math.random()*.24,
+        color:colors[Math.floor(Math.random()*colors.length)] });
+    }
+    if(!raf) tickConfetti();
+  }
+  function tickConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces=pieces.filter(function(p){ return p.y < canvas.height+30; });
+    pieces.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+    });
+    if(pieces.length){ raf=requestAnimationFrame(tickConfetti); }
+    else{ raf=null; ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+
+  /* ---------------- copy helper ---------------- */
+  function copyText(text, okMsg, onDone){
+    function done(){ toast(okMsg); if(onDone) onDone(); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast("Couldn’t copy — please select and copy manually."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------------- onboarding ---------------- */
+  var draft = { colors:[PALETTE[0],PALETTE[1]], goal:10000 };
+  function buildSwatches(containerId, partner, getColor, setColor){
+    var box=$(containerId); box.innerHTML="";
+    PALETTE.forEach(function(c){
+      var b=document.createElement("button");
+      b.type="button"; b.className="swatch"+(getColor()===c?" sel":"");
+      b.style.background=c; b.setAttribute("role","radio");
+      b.setAttribute("aria-checked", getColor()===c ? "true":"false");
+      b.setAttribute("aria-label","Color "+c);
+      b.addEventListener("click",function(){ setColor(c); refreshSwatches(); });
+      box.appendChild(b);
+    });
+  }
+  function refreshSwatches(){
+    buildSwatches("swatchesA",0,function(){return draft.colors[0];},function(c){draft.colors[0]=c;});
+    buildSwatches("swatchesB",1,function(){return draft.colors[1];},function(c){draft.colors[1]=c;});
+    $("dotA").style.background=draft.colors[0];
+    $("dotB").style.background=draft.colors[1];
+    if(state.started){
+      buildSwatches("swatchesA2",0,function(){return state.colors[0];},function(c){state.colors[0]=c;});
+      buildSwatches("swatchesB2",1,function(){return state.colors[1];},function(c){state.colors[1]=c;});
+      $("dotA2").style.background=state.colors[0];
+      $("dotB2").style.background=state.colors[1];
+    }
+  }
+  function currentGoalInput(){
+    var custom=parseFloat($("goalCustom").value);
+    if(custom && custom>=100) return Math.min(200000, Math.round(custom));
+    return draft.goal;
+  }
+  function refreshGoalPreview(){
+    var goal=currentGoalInput(), g=gridFor(goal);
+    var oddCount=Math.ceil(g.n/2), evenCount=Math.floor(g.n/2);
+    $("goalPreview").innerHTML =
+      "Your board will have <b>"+g.n+" squares</b> from $1 to $"+g.n+
+      " — adding up to <b>"+fmt(g.total)+"</b>"+
+      (g.total!==goal ? " (the closest this game gets to "+fmt(goal)+")" : "")+
+      ".<br>Partner 1 saves the <b>"+oddCount+" odd numbers</b> and Partner 2 the <b>"+evenCount+" even numbers</b>.";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".goal-opt"),function(btn){
+    btn.addEventListener("click",function(){
+      draft.goal=+btn.getAttribute("data-goal");
+      $("goalCustom").value="";
+      Array.prototype.forEach.call(document.querySelectorAll(".goal-opt"),function(b){b.classList.remove("sel");});
+      btn.classList.add("sel");
+      refreshGoalPreview();
+    });
+  });
+  $("goalCustom").addEventListener("input",function(){
+    if($("goalCustom").value){
+      Array.prototype.forEach.call(document.querySelectorAll(".goal-opt"),function(b){b.classList.remove("sel");});
+    }
+    refreshGoalPreview();
+  });
+
+  /* mini decorative grid */
+  (function(){
+    var mg=$("miniGrid"), classes=["a","b","c","","a","","b","","","c","a","","b",""];
+    for(var i=0;i<42;i++){
+      var el=document.createElement("i");
+      el.className=classes[i%classes.length];
+      el.style.opacity=(0.35+((i*37)%60)/100).toFixed(2);
+      mg.appendChild(el);
+    }
+  })();
+
+  $("startBtn").addEventListener("click",function(){
+    var goal=currentGoalInput(), g=gridFor(goal);
+    state.names=[ $("nameA").value.trim()||"Partner 1", $("nameB").value.trim()||"Partner 2" ];
+    state.colors=draft.colors.slice();
+    state.goal=goal; state.n=g.n; state.total=g.total;
+    state.deadline=$("deadline").value||"";
+    state.payLink=$("payLink").value.trim();
+    state.payLabel=$("payLabel").value.trim();
+    state.marked={}; state.history=[]; state.milestones=[];
+    state.started=true; state.createdAt=Date.now();
+    state.lastBackupAt=null; state.marksSinceBackup=0;
+    state.backupSnoozedUntil=0; state.backupSnoozeMarkTarget=0;
+    save(); renderAll();
+    confetti(90);
+    toast("Challenge created! Let the deposits begin, "+state.names[0]+" and "+state.names[1]+".");
+    $("app").scrollIntoView({behavior: reduced?"auto":"smooth"});
+  });
+
+  /* ---------------- marking ---------------- */
+  var pendingValue=null;
+  function markValue(v, viaLink){
+    var t=totals(), before=t.pct;
+    state.marked[v]=Date.now();
+    state.history.push({ type:"mark", value:v, partner:ownerOf(v), ts:Date.now(), viaLink:!!viaLink });
+    state.marksSinceBackup = (state.marksSinceBackup||0) + 1;
+    save(); renderAll(v);
+    confetti(45);
+    var after=totals().pct;
+    [25,50,75,100].forEach(function(m){
+      if(before<m && after>=m && state.milestones.indexOf(m)===-1){
+        state.milestones.push(m); save();
+        setTimeout(function(){
+          confetti(m===100?260:170);
+          toast(m===100 ? "GOAL REACHED! You did it, together!" :
+                "You hit the "+m+"% milestone! Keep going!");
+        },350);
+      }
+    });
+    if(after<100) toast(fmt(v)+" saved by "+state.names[ownerOf(v)]+". "+fmt(totals().missing)+" to go.");
+  }
+  function unmarkValue(v){
+    var prevTs=state.marked[v];
+    delete state.marked[v];
+    state.history.push({ type:"unmark", value:v, partner:ownerOf(v), ts:Date.now(), prevTs:prevTs });
+    var pct=totals().pct;
+    state.milestones=state.milestones.filter(function(m){ return pct>=m; });
+    save(); renderAll();
+    toast(fmt(v)+" square unmarked.");
+  }
+  function onCellTap(v){
+    if(state.marked[v]){ unmarkValue(v); return; }
+    if(state.payLink){ openPay(v); }
+    else{ markValue(v,false); }
+  }
+  $("undoBtn").addEventListener("click",function(){
+    var last=state.history.pop();
+    if(!last){ toast("Nothing to undo here."); return; }
+    if(last.type==="mark"){ delete state.marked[last.value]; }
+    else{ state.marked[last.value]=last.prevTs||last.ts; }
+    var pct=totals().pct;
+    state.milestones=state.milestones.filter(function(m){ return pct>=m; });
+    save(); renderAll();
+    toast("Last mark undone ("+fmt(last.value)+").");
+  });
+
+  /* ---------------- deposit modal ---------------- */
+  function openPay(v){
+    pendingValue=v;
+    var o=ownerOf(v);
+    $("payAmount").textContent=fmt(v);
+    $("payWho").textContent="Square #"+v+" \u00b7 deposit by "+state.names[o]+
+      (state.payLabel ? " \u00b7 "+state.payLabel : "");
+    $("payLinkShow").value=state.payLink;
+    $("payLabelShow").textContent=state.payLabel ? "("+state.payLabel+")" : "";
+    var openBtn=$("openLinkBtn");
+    if(/^https?:\/\//i.test(state.payLink)){
+      openBtn.href=state.payLink;
+      openBtn.classList.remove("hidden");
+    }else{
+      openBtn.removeAttribute("href");
+      openBtn.classList.add("hidden");
+    }
+    $("payOverlay").classList.remove("hidden");
+    $("payDoneBtn").focus();
+  }
+  function closePay(){ $("payOverlay").classList.add("hidden"); pendingValue=null; }
+  $("payCancelBtn").addEventListener("click",closePay);
+  $("payOverlay").addEventListener("click",function(e){ if(e.target===this) closePay(); });
+  $("copyLinkBtn").addEventListener("click",function(){ copyText(state.payLink,"Payment link copied!"); });
+  $("payDoneBtn").addEventListener("click",function(){
+    var v=pendingValue; closePay(); if(v) markValue(v,true);
+  });
+  $("paySkipBtn").addEventListener("click",function(){
+    var v=pendingValue; closePay(); if(v) markValue(v,false);
+  });
+
+  /* ---------------- confirm modal ---------------- */
+  var confirmAction=null;
+  function askConfirm(title,text,action){
+    $("confirmTitle").textContent=title;
+    $("confirmText").textContent=text;
+    confirmAction=action;
+    $("confirmOverlay").classList.remove("hidden");
+  }
+  $("confirmNo").addEventListener("click",function(){ $("confirmOverlay").classList.add("hidden"); });
+  $("confirmOverlay").addEventListener("click",function(e){ if(e.target===this) this.classList.add("hidden"); });
+  $("confirmYes").addEventListener("click",function(){
+    $("confirmOverlay").classList.add("hidden");
+    if(confirmAction) confirmAction();
+    confirmAction=null;
+  });
+
+  /* ---------------- filters + board ---------------- */
+  var filter="all";
+  function renderFilters(){
+    var defs=[["all","All"],["pending","Left"],["marked","Saved"],
+              ["p0",state.names[0]],["p1",state.names[1]]];
+    var box=$("filters"); box.innerHTML="";
+    defs.forEach(function(d){
+      var b=document.createElement("button");
+      b.type="button"; b.className="chip"+(filter===d[0]?" sel":"");
+      b.textContent=d[1];
+      b.addEventListener("click",function(){ filter=d[0]; renderFilters(); renderBoard(); });
+      box.appendChild(b);
+    });
+  }
+  function renderBoard(popValue){
+    var board=$("board"); board.innerHTML="";
+    var shown=0;
+    for(var v=1; v<=state.n; v++){
+      var o=ownerOf(v), isMarked=!!state.marked[v];
+      if(filter==="pending" && isMarked) continue;
+      if(filter==="marked" && !isMarked) continue;
+      if(filter==="p0" && o!==0) continue;
+      if(filter==="p1" && o!==1) continue;
+      shown++;
+      var cell=document.createElement("button");
+      cell.type="button";
+      cell.className="cell"+(isMarked?" marked":"")+(v===popValue?" pop":"");
+      if(isMarked) cell.style.background=state.colors[o];
+      cell.setAttribute("aria-label",fmt(v)+" square, "+state.names[o]+"’s"+(isMarked?", already saved":", tap to mark"));
+      cell.innerHTML="<span class='owner' style='background:"+state.colors[o]+"'></span>"+v+
+        (isMarked?"<span class='check'>✓</span>":"");
+      (function(val){ cell.addEventListener("click",function(){ onCellTap(val); }); })(v);
+      board.appendChild(cell);
+    }
+    if(!shown){
+      var empty=document.createElement("div");
+      empty.className="board-empty";
+      empty.textContent = filter==="pending" ? "No squares left. Goal complete!" :
+                          filter==="marked" ? "No deposits yet — your first square is waiting." :
+                          "Nothing here in this filter.";
+      board.appendChild(empty);
+    }
+    var t=totals();
+    $("boardSub").textContent=state.n+" squares from $1 to $"+state.n+" · "+
+      t.markedCount+" saved · "+t.missingCount+" to go. "+
+      state.names[0]+" takes the odd numbers, "+state.names[1]+" the even ones.";
+  }
+
+  /* ---------------- dashboard ---------------- */
+  function paceInfo(t){
+    if(!state.deadline) return null;
+    var end=new Date(state.deadline+"T23:59:59"), now=new Date();
+    var days=Math.ceil((end-now)/86400000);
+    if(t.missingCount===0) return { done:true };
+    if(days<=0) return { overdue:true, days:days };
+    var weeks=Math.max(1, Math.ceil(days/7));
+    return { days:days, weeks:weeks,
+             perWeekCount: Math.ceil(t.missingCount/weeks),
+             perWeekValue: t.missing/weeks };
+  }
+  function renderDashboard(){
+    var t=totals();
+    $("dashNames").innerHTML=esc(state.names[0])+" <span class='heart'>♥</span> "+esc(state.names[1]);
+    $("dashTotal").textContent=fmt(t.sum);
+    $("dashGoal").textContent="of "+fmt(state.total);
+    $("dashMissing").textContent = t.missing>0
+      ? fmt(t.missing)+" to go across "+t.missingCount+" squares to reach your goal."
+      : "Goal reached! Now decide together what to do with this win.";
+    var pctShown=Math.round(t.pct*10)/10;
+    $("ringPct").textContent=(pctShown%1===0? pctShown.toFixed(0):pctShown.toFixed(1))+"%";
+    $("ringFg").style.strokeDashoffset=(452.4*(1-Math.min(100,t.pct)/100)).toFixed(1);
+    $("progressBar").setAttribute("aria-valuenow", Math.round(t.pct));
+    $("barA").style.width=(t.per[0]/state.total*100)+"%";
+    $("barA").style.background=state.colors[0];
+    $("barB").style.width=(t.per[1]/state.total*100)+"%";
+    $("barB").style.background=state.colors[1];
+    $("barLegend").innerHTML=
+      "<span><i style='background:"+state.colors[0]+"'></i>"+esc(state.names[0])+": "+fmt(t.per[0])+"</span>"+
+      "<span><i style='background:"+state.colors[1]+"'></i>"+esc(state.names[1])+": "+fmt(t.per[1])+"</span>";
+
+    var pace=paceInfo(t);
+    var paceValue, paceDetail;
+    if(!pace){ paceValue="No deadline"; paceDetail="Set a deadline in settings to see your weekly pace."; }
+    else if(pace.done){ paceValue="Done"; paceDetail="Goal reached before the deadline. Proud of you two."; }
+    else if(pace.overdue){ paceValue="Past deadline"; paceDetail="Adjust the deadline in settings and keep going at your own pace."; }
+    else{
+      paceValue=fmt2(pace.perWeekValue)+"/wk";
+      paceDetail="≈ "+pace.perWeekCount+" squares per week · "+pace.days+" days left ("+pace.weeks+" weeks).";
+    }
+    var weekAgo=Date.now()-7*86400000, weekSum=0, weekCount=0;
+    state.history.forEach(function(h){
+      if(h.type==="mark" && h.ts>=weekAgo){ weekSum+=h.value; weekCount++; }
+    });
+
+    $("statGrid").innerHTML=
+      [0,1].map(function(i){
+        return "<div class='stat'><div class='k who'><i style='background:"+state.colors[i]+"'></i>"+esc(state.names[i])+"</div>"+
+          "<div class='v'>"+fmt(t.per[i])+"</div>"+
+          "<div class='d'>"+t.count[i]+" squares saved</div></div>";
+      }).join("")+
+      "<div class='stat'><div class='k'>Pace to goal</div><div class='v' style='font-size:1.3rem'>"+paceValue+"</div>"+
+        "<div class='d'>"+paceDetail+"</div></div>"+
+      "<div class='stat'><div class='k'>Last 7 days</div><div class='v'>"+fmt(weekSum)+"</div>"+
+        "<div class='d'>"+weekCount+" deposit"+(weekCount===1?"":"s")+" this week</div></div>";
+
+    var diff=t.per[0]-t.per[1];
+    $("leaderBox").innerHTML =
+      t.markedCount===0 ? "The scoreboard is at zero and the whole board is waiting. Who saves the first square?" :
+      diff===0 ? "<b>Perfect tie!</b> "+esc(state.names[0])+" and "+esc(state.names[1])+" are both at "+fmt(t.per[0])+". Who breaks the tie?" :
+      "<b>"+esc(diff>0?state.names[0]:state.names[1])+" is ahead</b> by "+fmt(Math.abs(diff))+
+        ". "+esc(diff>0?state.names[1]:state.names[0])+", a "+fmt(Math.abs(diff))+
+        " square (or a few smaller ones) ties the game.";
+
+    /* suggested next squares */
+    var nextRow=$("nextRow"); nextRow.innerHTML="";
+    [0,1].forEach(function(i){
+      var next=null;
+      for(var v=1;v<=state.n;v++){ if(ownerOf(v)===i && !state.marked[v]){ next=v; break; } }
+      var card=document.createElement("button");
+      card.type="button"; card.className="next-card";
+      if(next===null){
+        card.innerHTML="<span class='next-num' style='background:"+state.colors[i]+"'><b>✓</b><span>DONE</span></span>"+
+          "<span><span class='t'>"+esc(state.names[i])+" completed all their numbers!</span>"+
+          "<span class='s' style='display:block'>Now cheer on (and gently nudge) the other side.</span></span>";
+        card.disabled=true; card.style.opacity=".75"; card.style.cursor="default";
+      }else{
+        card.innerHTML="<span class='next-num' style='background:"+state.colors[i]+"'><b>"+next+"</b><span>DOLLARS</span></span>"+
+          "<span><span class='t'>Next for "+esc(state.names[i])+": "+fmt(next)+"</span>"+
+          "<span class='s' style='display:block'>"+(state.payLink?"Tap to deposit through your payment link and mark it.":"Tap to mark as saved.")+"</span></span>";
+        (function(val){ card.addEventListener("click",function(){ onCellTap(val); }); })(next);
+      }
+      nextRow.appendChild(card);
+    });
+  }
+
+  /* ---------------- history ---------------- */
+  function renderHistory(){
+    var list=$("histList"); list.innerHTML="";
+    var marks=state.history.filter(function(h){ return h.type==="mark"; });
+    $("histSub").textContent = state.history.length
+      ? marks.length+" deposit"+(marks.length===1?"":"s")+" recorded so far. Most recent first."
+      : "When you mark your first square, it will show up here with date and time.";
+    if(!state.history.length){
+      list.innerHTML="<li class='empty' style='display:block'>No deposits yet. Start with a small square?</li>";
+      return;
+    }
+    state.history.slice().reverse().slice(0,60).forEach(function(h){
+      var li=document.createElement("li");
+      var d=new Date(h.ts);
+      var when=d.toLocaleDateString("en-US")+" at "+d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+      if(h.type==="mark"){
+        li.innerHTML="<span class='amt' style='background:"+state.colors[h.partner]+"'>"+h.value+"</span>"+
+          "<span class='main'><b>"+esc(state.names[h.partner])+" saved "+fmt(h.value)+"</b>"+
+          "<span>"+when+(h.viaLink?" · via payment link":"")+"</span></span>"+
+          "<span class='val'>+"+fmt(h.value)+"</span>";
+      }else{
+        li.innerHTML="<span class='amt out'>"+h.value+"</span>"+
+          "<span class='main'><b>"+fmt(h.value)+" square unmarked</b>"+
+          "<span>"+when+"</span></span>"+
+          "<span class='val' style='color:var(--muted)'>−"+fmt(h.value)+"</span>";
+      }
+      list.appendChild(li);
+    });
+  }
+
+  /* ---------------- share ---------------- */
+  function shareText(){
+    var t=totals(), diff=t.per[0]-t.per[1];
+    var lines=[
+      "Couples Savings Challenge — "+state.names[0]+" ♥ "+state.names[1],
+      "",
+      "We’ve saved "+fmt(t.sum)+" of "+fmt(state.total)+" ("+Math.round(t.pct)+"% of our goal)!",
+      state.names[0]+": "+fmt(t.per[0])+" · "+state.names[1]+": "+fmt(t.per[1]),
+      diff===0 ? "Scoreboard tied over here." :
+        (diff>0?state.names[0]:state.names[1])+" is ahead by "+fmt(Math.abs(diff))+".",
+      t.missing>0 ? fmt(t.missing)+" to go across "+t.missingCount+" squares." : "Goal reached, together!",
+      "",
+      "One square at a time, on the way to our dream."
+    ];
+    if(state.shareLink) lines.push(state.shareLink);
+    return lines.join("\n");
+  }
+  function renderShare(){
+    var text=shareText();
+    $("shareText").value=text;
+    $("whatsBtn").href="https://wa.me/?text="+encodeURIComponent(text);
+  }
+  $("copyShareBtn").addEventListener("click",function(){
+    copyText(shareText(),"Text copied! Paste it into WhatsApp or Instagram.");
+  });
+
+  /* ---------------- settings ---------------- */
+  function fillSettings(){
+    $("nameA2").value=state.names[0]; $("nameB2").value=state.names[1];
+    $("goalEdit").value=state.goal;
+    $("deadline2").value=state.deadline||"";
+    $("payLink2").value=state.payLink||"";
+    $("payLabel2").value=state.payLabel||"";
+    $("shareLink").value=state.shareLink||"";
+  }
+  $("saveSettingsBtn").addEventListener("click",function(){
+    var newGoal=Math.min(200000,Math.max(100,Math.round(parseFloat($("goalEdit").value)||state.goal)));
+    function apply(resetGrid){
+      state.names=[ $("nameA2").value.trim()||state.names[0], $("nameB2").value.trim()||state.names[1] ];
+      state.deadline=$("deadline2").value||"";
+      state.payLink=$("payLink2").value.trim();
+      state.payLabel=$("payLabel2").value.trim();
+      state.shareLink=$("shareLink").value.trim();
+      if(resetGrid){
+        var g=gridFor(newGoal);
+        state.goal=newGoal; state.n=g.n; state.total=g.total;
+        state.marked={}; state.history=[]; state.milestones=[];
+        state.createdAt=Date.now(); state.lastBackupAt=null; state.marksSinceBackup=0;
+        state.backupSnoozedUntil=0; state.backupSnoozeMarkTarget=0;
+      }
+      save(); renderAll();
+      toast(resetGrid ? "New goal saved — board reset. Let’s go again!" : "Settings saved!");
+    }
+    if(newGoal!==state.goal && Object.keys(state.marked).length){
+      askConfirm("Changing the goal resets the board",
+        "You already have marked squares. Changing the goal to "+fmt(newGoal)+
+        " will delete the current board and history. Export a backup first if you want to keep it.",
+        function(){ apply(true); });
+    } else {
+      apply(newGoal!==state.goal);
+    }
+  });
+  $("removePayBtn").addEventListener("click",function(){
+    state.payLink=""; state.payLabel="";
+    $("payLink2").value=""; $("payLabel2").value="";
+    save(); renderAll();
+    toast("Payment link removed. Marking squares is direct again.");
+  });
+  $("resetBtn").addEventListener("click",function(){
+    askConfirm("Delete the challenge?",
+      "This deletes names, board, history, and payment link on this device. It can’t be undone (only by restoring an exported backup).",
+      function(){
+        state=blankState(); save();
+        $("nameA").value=""; $("nameB").value=""; $("goalCustom").value="";
+        $("deadline").value=""; $("payLink").value=""; $("payLabel").value="";
+        draft.colors=[PALETTE[0],PALETTE[1]]; draft.goal=10000;
+        Array.prototype.forEach.call(document.querySelectorAll(".goal-opt"),function(b){
+          b.classList.toggle("sel", b.getAttribute("data-goal")==="10000");
+        });
+        refreshGoalPreview(); renderAll();
+        toast("All deleted. Ready for a new challenge?");
+        window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+      });
+  });
+
+  /* ---------------- backup: file, code, WhatsApp, CSV ---------------- */
+  function dateStamp(){
+    var d=new Date(), pad=function(x){ return (x<10?"0":"")+x; };
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  }
+  function downloadBlob(blob, filename){
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download=filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
+  }
+  function markBackupDone(){
+    state.lastBackupAt=Date.now();
+    state.marksSinceBackup=0;
+    state.backupSnoozedUntil=0; state.backupSnoozeMarkTarget=0;
+    save(); renderBackupUI();
+  }
+  function exportBackupFile(){
+    downloadBlob(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),
+      "couples-savings-challenge-backup-"+dateStamp()+".json");
+    markBackupDone();
+    toast("Backup downloaded! Keep this file off your phone too.");
+  }
+  $("exportBtn").addEventListener("click",exportBackupFile);
+
+  /* compact restore code: state encoded as text (CSC1.<data>.<checksum>) */
+  /* backup-code:start */
+  function checksum(str){
+    var h=0x811c9dc5;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+    return ("0000000"+h.toString(16)).slice(-8);
+  }
+  function bytesToB64url(bytes){
+    var bin="", i;
+    for(i=0;i<bytes.length;i+=0x8000){
+      bin+=String.fromCharCode.apply(null, bytes.subarray ? bytes.subarray(i,i+0x8000) : bytes.slice(i,i+0x8000));
+    }
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function b64urlToBytes(str){
+    var b64=str.replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length%4) b64+="=";
+    var bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }
+  function utf8ToBytes(str){
+    if(window.TextEncoder) return new TextEncoder().encode(str);
+    var bin=unescape(encodeURIComponent(str)), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }
+  function bytesToUtf8(bytes){
+    if(window.TextDecoder) return new TextDecoder().decode(bytes);
+    var bin="";
+    for(var i=0;i<bytes.length;i+=0x8000) bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+0x8000));
+    return decodeURIComponent(escape(bin));
+  }
+  function makeRestoreCode(st){
+    var base = st.createdAt || (st.history.length ? st.history[0].ts : Date.now());
+    var mins = function(ts){ return Math.max(0, Math.round((ts-base)/60000)).toString(36); };
+    var bitmap = new Uint8Array(Math.ceil(st.n/8));
+    Object.keys(st.marked).forEach(function(k){
+      var v=+k; if(v>=1 && v<=st.n) bitmap[(v-1)>>3] |= (1<<((v-1)%8));
+    });
+    var hi = st.history.map(function(h){
+      return h.type==="mark"
+        ? "m"+h.value+"."+mins(h.ts)+"."+(h.viaLink?1:0)
+        : "u"+h.value+"."+mins(h.ts)+"."+(h.prevTs?mins(h.prevTs):"-");
+    }).join(";");
+    var payload = { v:1, nm:st.names, cl:st.colors, g:st.goal, n:st.n, dl:st.deadline||"",
+      pl:st.payLink||"", lb:st.payLabel||"", sl:st.shareLink||"", ca:base,
+      mk:bytesToB64url(bitmap), hi:hi, ms:st.milestones||[] };
+    var body = bytesToB64url(utf8ToBytes(JSON.stringify(payload)));
+    return "CSC1."+body+"."+checksum(body);
+  }
+  function parseRestoreText(text){
+    var raw = String(text||"").trim();
+    if(!raw) throw new Error("empty");
+    if(raw.charAt(0)==="{"){
+      var sj = JSON.parse(raw);
+      if(!sj || sj.version!==1 || !Array.isArray(sj.names) || !sj.n || !sj.total) throw new Error("format");
+      return sj;
+    }
+    var m = raw.match(/CSC1\.([A-Za-z0-9_-]+)\.([0-9a-fA-F]{8})/);
+    if(!m) throw new Error("format");
+    if(checksum(m[1]) !== m[2].toLowerCase()) throw new Error("incomplete");
+    var p = JSON.parse(bytesToUtf8(b64urlToBytes(m[1])));
+    if(!p || p.v!==1 || !Array.isArray(p.nm) || !p.n) throw new Error("format");
+    var n = Math.min(1000, Math.max(10, Math.round(p.n)));
+    var base = (typeof p.ca==="number" && p.ca>0) ? p.ca : Date.now();
+    var history = [], lastMarkTs = {};
+    String(p.hi||"").split(";").forEach(function(entry){
+      var em = entry.match(/^([mu])(\d+)\.([0-9a-z]+)\.([0-9a-z-]+)$/i);
+      if(!em) return;
+      var value = +em[2];
+      if(value<1 || value>n) return;
+      var ts = base + parseInt(em[3],36)*60000;
+      if(em[1]==="m"){
+        history.push({ type:"mark", value:value, partner:(value%2===1?0:1), ts:ts, viaLink:em[4]==="1" });
+        lastMarkTs[value]=ts;
+      }else{
+        history.push({ type:"unmark", value:value, partner:(value%2===1?0:1), ts:ts,
+          prevTs: em[4]==="-" ? ts : base + parseInt(em[4],36)*60000 });
+      }
+    });
+    var marked = {}, bitmap = b64urlToBytes(String(p.mk||""));
+    for(var v=1; v<=n; v++){
+      if(bitmap[(v-1)>>3] & (1<<((v-1)%8))) marked[v] = lastMarkTs[v] || base;
+    }
+    var validColor = function(c, fallback){
+      return (typeof c==="string" && /^#[0-9a-fA-F]{6}$/.test(c)) ? c : fallback;
+    };
+    var st = blankState();
+    st.started = true;
+    st.names = [ String(p.nm[0]||"Partner 1").slice(0,24), String(p.nm[1]||"Partner 2").slice(0,24) ];
+    st.colors = [ validColor(p.cl&&p.cl[0], PALETTE[0]), validColor(p.cl&&p.cl[1], PALETTE[1]) ];
+    st.goal = Math.min(200000, Math.max(100, Math.round(p.g)||10000));
+    st.n = n; st.total = n*(n+1)/2;
+    st.deadline = /^\d{4}-\d{2}-\d{2}$/.test(p.dl||"") ? p.dl : "";
+    st.payLink = String(p.pl||"").slice(0,300);
+    st.payLabel = String(p.lb||"").slice(0,48);
+    st.shareLink = /^https?:\/\//.test(p.sl||"") ? String(p.sl).slice(0,300) : "";
+    st.marked = marked; st.history = history;
+    st.milestones = (Array.isArray(p.ms)?p.ms:[]).filter(function(x){ return [25,50,75,100].indexOf(x)>-1; });
+    st.createdAt = base;
+    return st;
+  }
+  /* backup-code:end */
+
+  function backupWhatsText(){
+    var t=totals(), now=new Date();
+    return [
+      "Couples Savings Challenge backup — "+state.names[0]+" ♥ "+state.names[1],
+      "Saved on "+now.toLocaleDateString("en-US")+" at "+
+        now.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})+".",
+      "We’ve saved "+fmt(t.sum)+" of "+fmt(state.total)+" ("+Math.round(t.pct)+"% of our goal).",
+      "",
+      "To restore on another device: open the Couples Savings Challenge, go to “Progress security” → “Restore progress” and paste the code below (you can paste this whole message):",
+      makeRestoreCode(state)
+    ].join("\n");
+  }
+  function sendBackupWhats(){
+    var a=document.createElement("a");
+    a.href="https://wa.me/?text="+encodeURIComponent(backupWhatsText());
+    a.target="_blank"; a.rel="noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    markBackupDone();
+    toast("WhatsApp opened: send the message to yourselves to keep the code.");
+  }
+  function copyRestoreCode(){
+    copyText(makeRestoreCode(state),
+      "Restore code copied! Paste it into your WhatsApp or email.",
+      markBackupDone);
+  }
+  function exportCsv(){
+    if(!state.history.length){
+      toast("No deposits to export yet. Mark your first square!");
+      return;
+    }
+    var q=function(x){ return '"'+String(x).replace(/"/g,'""')+'"'; };
+    var lines=[["Date","Time","Who","Type","Square","Amount ($)","Via payment link"].join(",")];
+    state.history.forEach(function(h){
+      var d=new Date(h.ts);
+      lines.push([
+        d.toLocaleDateString("en-US"),
+        d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),
+        q(state.names[h.partner]||""),
+        h.type==="mark" ? "Deposit" : "Unmark",
+        h.value,
+        (h.type==="mark" ? "" : "-")+h.value.toFixed(2),
+        h.type==="mark" ? (h.viaLink ? "Yes" : "No") : "—"
+      ].join(","));
+    });
+    downloadBlob(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),
+      "couples-savings-challenge-history-"+dateStamp()+".csv");
+    toast("History spreadsheet exported! It opens in Excel and Google Sheets.");
+  }
+
+  /* gentle reminder: every 10 marks or 7 days without a backup */
+  function backupBaseTime(){
+    if(state.lastBackupAt) return state.lastBackupAt;
+    if(state.createdAt) return state.createdAt;
+    return state.history.length ? state.history[0].ts : Date.now();
+  }
+  function renderBackupUI(){
+    var started = !!state.started;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-backup-action]"),function(b){
+      b.disabled = !started;
+    });
+    var status=$("backupStatus"), banner=$("backupBanner");
+    if(!started){
+      status.textContent="Start the challenge to generate your backup file and code. "+
+        "Already have a code from another device? Just paste it under “Restore progress”, right below.";
+      banner.classList.add("hidden");
+      return;
+    }
+    var t=totals();
+    var days=Math.floor((Date.now()-backupBaseTime())/86400000);
+    var lastTxt = state.lastBackupAt
+      ? new Date(state.lastBackupAt).toLocaleDateString("en-US")+" at "+
+        new Date(state.lastBackupAt).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})
+      : "never";
+    status.innerHTML="<b>Last backup:</b> "+lastTxt+" · <b>"+(state.marksSinceBackup||0)+
+      "</b> marks since the last backup · <b>"+t.markedCount+"</b> squares saved ("+fmt(t.sum)+").";
+    var due = t.markedCount>0 && ((state.marksSinceBackup||0)>=10 || days>=7);
+    var snoozed = Date.now() < (state.backupSnoozedUntil||0) &&
+                  (state.marksSinceBackup||0) < (state.backupSnoozeMarkTarget||0);
+    if(due && !snoozed){
+      $("backupBannerText").textContent = (state.marksSinceBackup||0)>=10
+        ? "You’ve marked "+state.marksSinceBackup+" squares since your last backup. "+
+          "Save a copy now — if you switch phones or clear your browser, your progress comes back in seconds."
+        : "It’s been "+days+" days since your last backup. Save a copy now — "+
+          "if you switch phones or clear your browser, your progress comes back in seconds.";
+      banner.classList.remove("hidden");
+    }else{
+      banner.classList.add("hidden");
+    }
+  }
+  $("backupDismiss").addEventListener("click",function(){
+    state.backupSnoozedUntil=Date.now()+3*86400000;
+    state.backupSnoozeMarkTarget=(state.marksSinceBackup||0)+10;
+    save(); renderBackupUI();
+    toast("No problem — we’ll remind you again in 3 days or after 10 more marks.");
+  });
+  document.addEventListener("click",function(e){
+    var btn = e.target && e.target.closest ? e.target.closest("[data-backup-action]") : null;
+    if(!btn || btn.disabled || !state.started) return;
+    var action=btn.getAttribute("data-backup-action");
+    if(action==="download") exportBackupFile();
+    else if(action==="whatsapp") sendBackupWhats();
+    else if(action==="copy-code") copyRestoreCode();
+    else if(action==="csv") exportCsv();
+  });
+
+  /* restore progress from code */
+  function applyRestore(newState){
+    state=normalizeState(newState);
+    state.started=true;
+    state.lastBackupAt=Date.now(); state.marksSinceBackup=0;
+    state.backupSnoozedUntil=0; state.backupSnoozeMarkTarget=0;
+    save(); renderAll();
+    $("restoreCode").value="";
+    confetti(80);
+    toast("Progress restored! Welcome back, "+state.names[0]+" and "+state.names[1]+".");
+    $("app").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  }
+  $("restoreBtn").addEventListener("click",function(){
+    var newState;
+    try{ newState=parseRestoreText($("restoreCode").value); }
+    catch(e){
+      toast(e && e.message==="incomplete"
+        ? "That code looks incomplete — copy it in full and try again."
+        : "I didn’t recognize that code. Paste the full CSC1. code or the WhatsApp message.");
+      return;
+    }
+    if(state.started && (Object.keys(state.marked).length || state.history.length)){
+      askConfirm("Restore over your current progress?",
+        "This device already has a challenge in progress ("+fmt(totals().sum)+" saved). "+
+        "Restoring replaces names, board, history, and payment link with the ones from the code. "+
+        "If you want to keep the current one, back it up first.",
+        function(){ applyRestore(newState); });
+    }else{
+      applyRestore(newState);
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".restore-jump"),function(link){
+    link.addEventListener("click",function(){
+      setTimeout(function(){ $("restoreCode").focus({preventScroll:true}); },450);
+    });
+  });
+  function triggerImport(){ $("importFile").click(); }
+  $("importBtn").addEventListener("click",triggerImport);
+  $("importBtn0").addEventListener("click",triggerImport);
+  $("importLink").addEventListener("click",triggerImport);
+  $("importFile").addEventListener("change",function(){
+    var file=this.files && this.files[0];
+    this.value="";
+    if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try{
+        var s=JSON.parse(reader.result);
+        if(!s || s.version!==1 || !Array.isArray(s.names) || !s.n || !s.total) throw new Error("format");
+        s.marked=s.marked||{}; s.history=s.history||[]; s.milestones=s.milestones||[];
+        s.colors=(s.colors&&s.colors.length===2)?s.colors:[PALETTE[0],PALETTE[1]];
+        s.started=true;
+        state=normalizeState(s);
+        state.lastBackupAt=Date.now(); state.marksSinceBackup=0;
+        state.backupSnoozedUntil=0; state.backupSnoozeMarkTarget=0;
+        save(); renderAll();
+        confetti(80);
+        toast("Backup restored! Welcome back, "+state.names[0]+" and "+state.names[1]+".");
+        $("app").scrollIntoView({behavior:reduced?"auto":"smooth"});
+      }catch(e){
+        toast("That file doesn’t look like a Couples Savings Challenge backup.");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  $("supportLink").addEventListener("click",function(e){
+    if(this.getAttribute("href")==="#"){
+      e.preventDefault();
+      toast("Support channel coming soon — keep your purchase receipt.");
+    }
+  });
+
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){ closePay(); $("confirmOverlay").classList.add("hidden"); }
+  });
+
+  /* ---------------- render root ---------------- */
+  function renderAll(popValue){
+    refreshSwatches();
+    renderBackupUI();
+    if(state.started){
+      $("setupCard").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      $("settingsLocked").classList.add("hidden");
+      $("settingsForm").classList.remove("hidden");
+      fillSettings();
+      renderDashboard();
+      renderFilters();
+      renderBoard(popValue);
+      renderHistory();
+      renderShare();
+    }else{
+      $("setupCard").classList.remove("hidden");
+      $("app").classList.add("hidden");
+      $("settingsLocked").classList.remove("hidden");
+      $("settingsForm").classList.add("hidden");
+    }
+  }
+  refreshGoalPreview();
+  renderAll();
+})();
+</script>
+</body>
+</html>
